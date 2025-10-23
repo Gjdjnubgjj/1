@@ -11,8 +11,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class UAVDto {
 
         @NotBlank(message = "Отсутствует модель БПЛА.")
@@ -26,12 +26,5 @@ public class UAVDto {
         @NotNull(message = "Отсутствуют координаты.")
         private CoordinatesDto coordinates;
 
-        private String detectedBy;
-
-    public UAVDto(CoordinatesDto coordinates, Double speed, String model) {
-        this.coordinates = coordinates;
-        this.speed = speed;
-        this.model = model;
-        this.detectedBy = "БПЛА остаётся незамеченным.";
-    }
+        private String detectedBy = "БПЛА остаётся незамеченным.";
 }

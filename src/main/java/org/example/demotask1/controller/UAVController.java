@@ -1,20 +1,14 @@
 package org.example.demotask1.controller;
 
-
 import jakarta.validation.Valid;
 import org.example.demotask1.dto.UAVDto;
 import org.example.demotask1.service.UAVService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @RestController
-@RequestMapping("/api/drone/")
+@RequestMapping("/api/uav/")
 public class UAVController {
 
     @Autowired
@@ -25,7 +19,5 @@ public class UAVController {
         droneService.sendToKafka(uavDto);
         return ResponseEntity.ok("Data received and sent to Kafka");
     }
-
-
 }
 
